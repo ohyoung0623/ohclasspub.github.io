@@ -315,7 +315,7 @@
                 <span style="flex:none;margin-top:6px;background:var(--color-accent);color:var(--color-bg);font-size:13px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;padding:4px 10px">Best</span>
               </sc-if>
             </div>
-            <div style="font-size:16px;color:color-mix(in srgb, var(--color-text) 65%, transparent);margin-bottom:24px">{{ book.author }} 지음</div>
+            <div style="font-size:16px;color:color-mix(in srgb, var(--color-text) 65%, transparent);margin-bottom:24px">{{ book.byline }}</div>
             <div style="height:2px;background:var(--color-divider);margin-bottom:24px"></div>
             <sc-if value="{{ hasTagline }}" hint-placeholder-val="{{ false }}">
               <p style="font-size:clamp(17px,2vw,20px);font-weight:700;line-height:1.5;margin:0 0 18px;max-width:34em">{{ tagline }}</p>
@@ -467,7 +467,7 @@
               <div style="width:76px;flex:none;aspect-ratio:0.708;background-color:var(--color-surface);background-image:url({{ book.cover }});background-size:cover;background-position:center;overflow:hidden;border:1px solid var(--color-divider)"></div>
               <div>
                 <div style="font-size:16px;font-weight:700;line-height:1.35">{{ book.title }}</div>
-                <div style="font-size:13px;color:color-mix(in srgb, var(--color-text) 55%, transparent);margin-top:4px">{{ book.author }} 지음</div>
+                <div style="font-size:13px;color:color-mix(in srgb, var(--color-text) 55%, transparent);margin-top:4px">{{ book.byline }}</div>
               </div>
             </div>
             <div style="font-size:14px;line-height:1.9;color:color-mix(in srgb, var(--color-text) 70%, transparent)">
@@ -672,7 +672,7 @@ const BOOKS = [
       { no: '03', name: '후리가나 대화문', desc: '모든 대화문에 읽는 법을 달고 한국어 번역을 함께 실었습니다.' },
       { no: '04', name: 'UNIT별 워크시트 · 연습문제', desc: '그림 보고 단어 쓰기 등 워크시트와 연습문제, 부록 정답을 수록했습니다.' },
     ] },
-  { id: 'claude-boss', title: '과장님, 클로드 써보셨어요?', author: '오클래스 AI 콘텐츠 랩', category: '단행본', sub: '',
+  { id: 'claude-boss', title: '과장님, 클로드 써보셨어요?', author: '오클래스 AI 콘텐츠 랩', credit: '오클래스 AI 콘텐츠 랩 엮음', category: '단행본', sub: '',
     cover: 'assets/covers/claude-boss.jpg', pubdate: '2026.12.25', format: '170 × 244mm', pages: 304,
     price: '18,000원', isbn: '979-11-223663-1-0', binding: '무선제본', edition: 'AI SERIES 03',
     tagline: '말로 시키면, 표와 보고서와 PPT로 돌아옵니다.',
@@ -695,6 +695,74 @@ const BOOKS = [
       { c: '부록' },
       '바로 쓰는 요청문', '용어 풀이', '문제가 생겼을 때',
     ] },
+  { id: 'ai-literacy', title: '모든 전공을 위한\nAI 리터러시', author: '오클래스 AI 콘텐츠 랩', credit: '오클래스 AI 콘텐츠 랩 편저', category: '대학교재', sub: '교양',
+    cover: 'assets/covers/ai-literacy.jpg', pubdate: '2026.10.20', format: '190 × 260mm', pages: 292,
+    price: '25,000원', isbn: '979-11-221430-3-4', binding: '무선제본',
+    tagline: 'AI를 쓰는 법을 넘어, AI와 함께 일하는 법까지.',
+    summary: '이해 · 활용 · 적용 · 윤리, 네 가지 역량으로 설계한 대학 AI 교양 교재입니다. 1부에서 머신러닝과 대규모 언어모델의 원리를 수식과 코딩 없이 설명하고, 2부에서 프롬프트 설계, 리서치, 글쓰기, 이미지·영상 제작까지 생성형 AI 활용을 실습합니다. 3부에서는 업무 자동화와 데이터 분석, 전공별 활용 사례, 진로 준비로 연결하고, 4부에서 편향과 공정성, 저작권과 개인정보, 학업 윤리를 다룬 뒤 전공 문제를 AI로 해결하는 팀 프로젝트로 마무리합니다.',
+    bio: ['출판사 오클래스(Ohclass)의 콘텐츠 연구 조직',
+      '대학 교재와 단행본을 만들어 온 현장 경험을 바탕으로',
+      '생성형 AI를 교육과 출판 현장에서 책임 있게 활용하는 방법을 연구'],
+    features: [
+      { no: '01', name: '수식과 코딩 없이 이해하는 원리', desc: '머신러닝 · 딥러닝 · 대규모 언어모델을 비유와 도해로 쉽게 풀어냈습니다.' },
+      { no: '02', name: '실전 따라 하기와 워크시트', desc: '장마다 단계별 실습과 워크시트, 퀴즈 · 토론 · 자기 점검을 수록했습니다.' },
+      { no: '03', name: '전공과 진로로 이어지는 적용', desc: '경영 · 서비스 · 보건 등 전공별 사례와 업무 자동화 · 진로 준비 실습.' },
+      { no: '04', name: '수업에 바로 쓰는 부록', desc: 'AI 리터러시 사전 · 사후 진단 18문항, 상황별 프롬프트 80개, 활동 양식 6종.' },
+    ],
+    review: '많은 대학이 AI 기초 교양을 신입생 필수 과목으로 도입하고 있지만, 비전공 학생과 비전공 교수자가 함께 쓰기 좋은 교재는 많지 않습니다. 이 책은 특정 도구의 사용법보다 오래가는 원리와 사고법에 무게를 두었고, 한 학기 수업 흐름에 맞춰 14개 장을 배치했습니다. 생성형 AI를 활용해 기획과 초안을 작성하고 편집부가 사실 확인과 재구성을 거쳐 완성했으며, 그 과정을 머리말에 밝혔습니다.',
+    toc: [
+      { c: 'Part 1. AI 이해하기' },
+      { n: 1, t: 'AI 시대, 왜 모든 전공이 AI를 배우는가' }, { n: 2, t: 'AI는 어떻게 작동하는가' }, { n: 3, t: '데이터 리터러시' },
+      { c: 'Part 2. 생성형 AI 활용' },
+      { n: 4, t: '생성형 AI 도구 지형도' }, { n: 5, t: '프롬프트 설계의 기초' }, { n: 6, t: '학습과 리서치에 AI 쓰기' },
+      { n: 7, t: '글쓰기 · 보고서 · 발표 자료' }, { n: 8, t: '이미지 · 영상 · 음성 만들기' },
+      { c: 'Part 3. 전공과 일에 적용' },
+      { n: 9, t: '업무 자동화와 데이터 분석' }, { n: 10, t: '전공별 AI 활용 사례' }, { n: 11, t: 'AI와 나의 진로' },
+      { c: 'Part 4. 책임 있는 AI' },
+      { n: 12, t: 'AI 윤리: 편향 · 공정성 · 책임' }, { n: 13, t: '저작권 · 개인정보 · 학업 윤리' },
+      { n: 14, t: '팀 프로젝트: 내 전공의 문제를 AI로 해결하기' },
+    ] },
+  { id: 'claude-first-book', title: '클로드와 함께하는\n나의 첫 책 쓰기', subtitle: '주제 찾기부터 출간 준비까지', author: '오클래스 AI 콘텐츠 랩', credit: '오클래스 AI 콘텐츠 랩 엮음', category: '단행본', sub: '',
+    cover: 'assets/covers/claude-first-book.jpg', pubdate: '2026.10.23', format: '152 × 225mm', pages: 214,
+    price: '15,000원', isbn: '979-11-221430-5-8', binding: '무선제본', addcode: '03370',
+    tagline: '누구나 한 권의 책을 품고 있다. 이제 꺼낼 차례다.',
+    summary: 'AI 클로드를 대필 작가가 아닌 편집 파트너로 곁에 두고, 책 한 권이 만들어지는 과정을 10단계로 안내합니다. 주제를 한 문장으로 좁히고, 한 명의 독자를 그리고, 목차라는 설계도를 세운 뒤 초고를 끝까지 씁니다. 이어서 퇴고와 사실 확인, 저작권과 AI 활용 고지까지 마무리하고, 제목과 소개글을 정해 출간의 길을 고릅니다. 33년 교실 텃밭의 기록을 책으로 엮는 은퇴 교사 \'은영 선생님\'의 여정이 책 전체에 이어집니다.',
+    bio: ['출판사 오클래스(Ohclass)의 콘텐츠 연구 조직',
+      '대학 교재와 단행본을 만들어 온 현장 경험을 바탕으로',
+      '생성형 AI를 교육과 출판 현장에서 책임 있게 활용하는 방법을 연구'],
+    features: [
+      { no: '01', name: '따라 하면 되는 10단계', desc: '주제 한 문장부터 투고 기획서까지, 순서대로 쌓이는 책 한 권의 재료.' },
+      { no: '02', name: '바로 쓰는 대화 카드 72장', desc: '색칠된 부분만 바꿔 보내면 되는 단계별 클로드 대화 예시.' },
+      { no: '03', name: '워크시트와 체크포인트', desc: '장마다 직접 써 보는 실습 페이지와 부마다 진도를 점검하는 체크포인트.' },
+      { no: '04', name: '책임 있는 AI 글쓰기', desc: '사실 확인 · 저작권 · AI 활용 고지까지, 2026년 10월 기준 제도 반영.' },
+    ],
+    review: 'AI로 글을 쓸 수 있다는 이야기는 많지만, 생각을 원고로, 원고를 한 권의 책으로 엮는 전 과정을 처음 쓰는 사람의 눈높이에서 안내한 책은 드뭅니다. 평생교육원과 도서관의 글쓰기 · AI 활용 강좌 교재로도 그대로 쓸 수 있습니다. 이 책은 독립적으로 집필된 해설서로, Anthropic의 후원이나 공식 승인을 받은 출판물이 아닙니다.',
+    toc: [
+      { c: 'Part 1. 준비하기' },
+      { n: 1, t: 'AI와 함께 책을 쓴다는 것' }, { n: 2, t: '클로드와 처음 만나기' },
+      { c: 'Part 2. 기획하기' },
+      { n: 3, t: 'Step 1. 무엇을 쓸 것인가' }, { n: 4, t: 'Step 2. 누구를 위해 쓰는가' }, { n: 5, t: 'Step 3. 책의 뼈대 세우기' },
+      { c: 'Part 3. 쓰기' },
+      { n: 6, t: 'Step 4. 작업실 꾸리기' }, { n: 7, t: 'Step 5. 첫 장 쓰기' },
+      { n: 8, t: 'Step 6. 나의 목소리 지키기' }, { n: 9, t: 'Step 7. 끝까지 쓰기' },
+      { c: 'Part 4. 다듬기' },
+      { n: 10, t: 'Step 8. 고쳐 쓰기' }, { n: 11, t: 'Step 9. 확인하고 책임지기' },
+      { c: 'Part 5. 세상에 내놓기' },
+      { n: 12, t: 'Step 10. 책의 얼굴 만들기' },
+    ] },
+  { id: 'peter-rabbit', title: '피터 래빗 이야기', subtitle: 'The Tale of Peter Rabbit', author: '비어트릭스 포터', credit: '비어트릭스 포터 원작 · 오클래스 출판부 편역', category: '단행본', sub: '',
+    cover: 'assets/covers/peter-rabbit.jpg', pubdate: '2026.08.28', format: '182 × 257mm', pages: 66,
+    price: '12,000원', isbn: '979-11-999144-8-3', binding: '무선제본', addcode: '77700',
+    tagline: '영어책을 읽어주고 싶은데, 막상 펼치면 무슨 말을 해줘야 할지 모르겠나요?',
+    summary: '「부모가 읽어주는 고전 동화」 시리즈의 첫 권입니다. 비어트릭스 포터의 원작 『The Tale of Peter Rabbit』을 부모가 아이에게 읽어줄 수 있도록 엮었습니다. 왼쪽 면에는 원작 삽화와 영어 원문을, 오른쪽 면에는 직독직해와 「엄마 아빠가 들려주는 꿀팁」, 「영단어 쏙쏙」을 나란히 실어, 영어에 자신 없는 부모도 한 장씩 넘기며 이야기를 들려줄 수 있습니다.',
+    features: [
+      { no: '01', name: '원작 삽화와 영어 원문', desc: '비어트릭스 포터의 원작 삽화와 원문을 왼쪽 면에 그대로 실었습니다.' },
+      { no: '02', name: '직독직해', desc: '영어 어순 그대로 끊어 읽는 해석으로 문장 구조를 자연스럽게 익힙니다.' },
+      { no: '03', name: '엄마 아빠가 들려주는 꿀팁', desc: '장면마다 아이에게 덧붙여 줄 이야기와 표현 설명을 담았습니다.' },
+      { no: '04', name: '영단어 쏙쏙', desc: '장면에 나오는 핵심 단어를 뜻과 함께 정리했습니다.' },
+    ],
+    review: '원작은 누구나 읽을 수 있지만, 아이 앞에서 무엇을 어떻게 말해 줄지는 부모의 몫으로 남아 있었습니다. 이 책이 더한 것은 바로 그 읽어주는 방법입니다. 유아부터 초등 저학년 자녀와 부모가 함께 읽는 첫 영어 그림책으로 권합니다.',
+    toc: [] },
   { id: 'roleplay2', title: '항공사 Role-Playing\n가이드북 2판', author: '김선정', category: '대학교재', sub: '항공서비스',
     subtitle: '기내서비스 및 승무원 면접을 위한',
     cover: 'uploads/books-1788105244243-jtiz.jpg', pubdate: '2026.08.20', format: '170 × 244mm', pages: 234,
@@ -1192,7 +1260,7 @@ const MORE = [
   price: '', isbn: '', binding: '', summary: '', toc: [] }, b));
 
 BOOKS.push.apply(BOOKS, MORE);
-BOOKS.push({ id: 'socialresearch', title: '사회조사방법론 15판', author: 'Earl Babbie 지음 / 고성호 외 11인 옮김',
+BOOKS.push({ id: 'socialresearch', title: '사회조사방법론 15판', author: 'Earl Babbie 지음 / 고성호 외 11인 옮김', credit: 'Earl Babbie 지음 / 고성호 외 11인 옮김',
   category: '대학교재', sub: '사회과학', cover: 'assets/covers/research-method.jpg', isBest: true,
   pubdate: '2021', format: '190 × 260mm', pages: 880, price: '39,000원', isbn: '978-89-6218-519-5',
   edition: '15판',
@@ -1458,7 +1526,7 @@ class Component extends DCLogic {
         return true;
       }),
 
-      book: rawBook,
+      book: Object.assign({}, rawBook, { byline: rawBook.credit || (rawBook.author + ' 지음') }),
       specs: [
         { k: '발행일', v: rawBook.pubdate },
         { k: '판형 (Trim size)', v: rawBook.format },
