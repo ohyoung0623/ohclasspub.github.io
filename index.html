@@ -622,6 +622,33 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;layout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;A&quot;,&quot;B&quot;],&quot;default&quot;:&quot;A&quot;,&quot;tsType&quot;:&quot;'A' | 'B'&quot;,&quot;section&quot;:&quot;레이아웃&quot;}}">
 const BOOKS = [
+  { id: 'college-writing', title: '쓰면서 배우는\n대학 글쓰기', author: '오클래스 AI 콘텐츠 랩', credit: '오클래스 AI 콘텐츠 랩 편저', category: '대학교재', sub: '교양',
+    cover: 'assets/covers/college-writing.jpg', pubdate: '', format: '190 × 260mm', pages: 248,
+    price: '', isbn: '', binding: '무선제본', edition: 'AI SERIES 04',
+    tagline: '글쓰기는 타고나는 재능이 아니라, 연습으로 자라는 기술입니다.',
+    summary: '대학 교양 글쓰기 수업을 위한 14주 교재입니다. 설명은 꼭 필요한 만큼만 짧고 쉽게 쓰고, 개념 하나를 배우면 곧바로 \'따라 해 보기\'로 손을 움직이게 했습니다. 예문은 과제, 조별 활동, 교수님께 보내는 이메일, 동아리와 아르바이트처럼 대학 생활에서 가져왔고, 장마다 \'고치기 전\'과 \'고친 후\'를 나란히 놓아 무엇이 좋아지는지 눈으로 확인하게 했습니다. 장 끝의 워크시트 다섯 장을 채워 가면 학기를 마칠 즈음 한 권의 글쓰기 포트폴리오가 완성됩니다.',
+    bio: ['출판사 오클래스(Ohclass)의 콘텐츠 연구 조직',
+      '대학 교재와 단행본을 만들어 온 현장 경험을 바탕으로',
+      '생성형 AI를 교육과 출판 현장에서 책임 있게 활용하는 방법을 연구'],
+    features: [
+      { no: '01', name: '쉽고 친근한 설명', desc: '어려운 용어는 쉬운 말로 풀고, 꼭 필요한 개념만 짧게 담았습니다.' },
+      { no: '02', name: '쓰면서 배우는 구조', desc: '장마다 따라 해 보기 3~4개와 워크시트 5장. 다 채우면 포트폴리오가 됩니다.' },
+      { no: '03', name: '눈으로 보는 고쳐쓰기', desc: '고치기 전과 고친 후를 나란히 비교하고, 무엇이 달라졌는지 설명합니다.' },
+      { no: '04', name: 'AI 시대의 정직한 글쓰기', desc: '장마다 \'AI와 함께 쓰기\' — 맡길 일과 맡기면 안 되는 일, 검증하는 법.' },
+    ],
+    review: '현장의 교수자와 학생들이 공통으로 아쉬워한 점에서 출발한 교재입니다. 예문은 신입생에게 익숙한 대학 생활에서 가져오고, 개요 짜기와 고쳐쓰기는 각각 한 장을 따로 두었으며, 장마다 자기 점검표와 동료 피드백 양식, \'전공별로 보면\' 사례를 실었습니다. 부록에는 자주 틀리는 표기, 제출 전 점검표, 평가 루브릭, 워크시트 예시 답안을 담았습니다.',
+    toc: [
+      { c: '1부 글쓰기의 출발' },
+      { n: 1, t: '대학 글쓰기란 무엇인가' }, { n: 2, t: '주제 찾기' }, { n: 3, t: '독자와 목적' }, { n: 4, t: '개요 짜기' },
+      { c: '2부 문장과 문단' },
+      { n: 5, t: '읽히는 문장' }, { n: 6, t: '맞춤법 · 띄어쓰기 · 문장 부호' }, { n: 7, t: '문단 쓰기' },
+      { c: '3부 생각을 키우는 글' },
+      { n: 8, t: '요약' }, { n: 9, t: '논증' }, { n: 10, t: '자료 인용과 연구 윤리' }, { n: 11, t: '보고서' },
+      { c: '4부 삶과 연결되는 글' },
+      { n: 12, t: '자기 서사' }, { n: 13, t: '이메일 · 자기소개서' }, { n: 14, t: '고쳐쓰기와 AI 협업 · 포트폴리오' },
+      { c: '부록' },
+      '자주 틀리는 표기 정리', '제출 전 점검표', '평가 루브릭', '워크시트 예시 답안',
+    ] },
   { id: 'aviation-english', title: '항공서비스 기초영어', subtitle: 'Basic English for Airline Service', author: '최경옥', category: '대학교재', sub: '항공서비스',
     toc: [], cover: 'assets/covers/aviation-english.jpg', pubdate: '2026.12.10', format: '190 × 260mm', pages: 228,
     price: '25,000원', isbn: '979-11-223663-0-3', binding: '무선제본',
@@ -1504,7 +1531,7 @@ class Component extends DCLogic {
       navHome: nav('home'), navBooks: nav('books'), navBoard: nav('board'), navSubmit: nav('submit'),
       openFeature: (e) => { e.preventDefault(); this.go('book', { bookId: 'cabin' }); },
 
-      featured: ['claude-boss', 'ai-literacy', 'claude-first-book', 'peter-rabbit'].map(id => books.find(b => b.id === id)).filter(Boolean),
+      featured: ['college-writing', 'claude-boss', 'ai-literacy', 'claude-first-book', 'peter-rabbit'].map(id => books.find(b => b.id === id)).filter(Boolean),
       fields: [
         { no: 1, name: '대학교재', desc: '15주 강의 운영을 전제로 설계하고, \n강의용 부록까지 함께 제작합니다.' },
         { no: 2, name: '전문학술서', desc: '전공 독자를 위한 정확한 편집과 도표·색인 작업을 책임집니다.' },
