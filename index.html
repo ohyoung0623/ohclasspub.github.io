@@ -622,6 +622,35 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;layout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;A&quot;,&quot;B&quot;],&quot;default&quot;:&quot;A&quot;,&quot;tsType&quot;:&quot;'A' | 'B'&quot;,&quot;section&quot;:&quot;레이아웃&quot;}}">
 const BOOKS = [
+  { id: 'service-communication-2', title: '서비스 커뮤니케이션 2판', subtitle: 'Service Communication', author: '심선아', category: '대학교재', sub: '항공서비스',
+    cover: 'assets/covers/service-communication-2.jpg', pubdate: '2026.12.02', format: '190 × 260mm', pages: 214,
+    price: '23,000원', isbn: '979-11-223663-5-8', binding: '무선제본', edition: '2판',
+    tagline: '말 한마디가 서비스의 품질을 바꿉니다.',
+    summary: '서비스 현장의 커뮤니케이션을 체계적으로 익히는 대학 교재의 개정판입니다. 초판 7장을 4부 13장으로 늘려 스트레스 관리와 회복탄력성, 불만 고객 응대와 서비스 회복, AI 시대의 서비스 커뮤니케이션, 다양한 고객과의 커뮤니케이션을 새로 다뤘습니다. 감정노동 관련 법·제도와 최신 통계를 반영했고, 장마다 학습 목표, 핵심 정리, 토론과 실습을 두어 수업에서 바로 활용할 수 있습니다.',
+    bio: ['연세대학교 문과대학 불어불문학과 학사',
+      '연세대학교 교육대학원 산업교육학과 석사',
+      '국민대학교 대학원 경영학과(인사조직) 박사',
+      '현) 인천재능대학교 항공서비스과 교수 · 교무처장, 교양교육센터장',
+      '전) 캐세이퍼시픽항공 승무원',
+      '전) 인터컨티넨탈 호텔 객실팀장 · 교육팀장',
+      '전) KBS 외화번역작가',
+      '현) 대한리더십학회 · 한국윤리경영학회 · 글로벌항공우주산업학회 이사'],
+    features: [
+      { no: '01', name: '4부 13장으로 확대', desc: '스트레스 관리, 서비스 회복, AI 시대 커뮤니케이션, 다양한 고객 응대 4개 장을 새로 넣었습니다.' },
+      { no: '02', name: '최신 법·제도와 통계', desc: '감정노동자 보호 제도, 악성 민원 대책, 키오스크 접근성 등 최신 내용을 반영했습니다.' },
+      { no: '03', name: '현장 대화와 화법', desc: '고객과 직원의 실제 대화문을 ✕ 이렇게 말하면 / ○ 이렇게 바꾸면으로 비교합니다.' },
+      { no: '04', name: '수업에 맞춘 구성', desc: '장마다 학습 목표, 핵심 정리, 토론과 실습을 두고 도해와 표로 개념을 정리했습니다.' },
+    ],
+    toc: [
+      { c: '1부 서비스 커뮤니케이션의 이해' },
+      { n: 1, t: '서비스의 기본 개념' }, { n: 2, t: '커뮤니케이션의 기본 개념' }, { n: 3, t: '서비스 커뮤니케이션' },
+      { c: '2부 감정과 관계의 관리' },
+      { n: 4, t: '감정노동과 핫 버튼' }, { n: 5, t: '스트레스 관리와 회복탄력성' }, { n: 6, t: '불만 고객 응대와 서비스 회복' },
+      { c: '3부 채널별 서비스 커뮤니케이션' },
+      { n: 7, t: '전화 응대' }, { n: 8, t: '이메일 · VOC와 디지털 채널' }, { n: 9, t: 'AI 시대의 서비스 커뮤니케이션' },
+      { c: '4부 서비스 커뮤니케이션의 기술과 실천' },
+      { n: 10, t: '서비스 대화' }, { n: 11, t: '음성과 화법' }, { n: 12, t: '플러스 대화와 경청' }, { n: 13, t: '다양한 고객과의 커뮤니케이션' },
+    ] },
   { id: 'ai-paper-guide', title: '처음부터 끝까지 한 번에 끝내는\nAI 학술 논문 작성·투고 실전 가이드', subtitle: 'Write, Submit, Publish with AI', author: '오클래스 AI 콘텐츠 랩', credit: '오클래스 AI 콘텐츠 랩 편저', category: '단행본', sub: '',
     toc: [], cover: 'assets/covers/ai-paper-guide.jpg', pubdate: '2027.01.05', format: '188 × 257mm', pages: 202,
     price: '23,000원', isbn: '979-11-223663-3-4', binding: '무선제본', edition: 'AI SERIES 05',
@@ -1571,7 +1600,7 @@ class Component extends DCLogic {
       navHome: nav('home'), navBooks: nav('books'), navBoard: nav('board'), navSubmit: nav('submit'),
       openFeature: (e) => { e.preventDefault(); this.go('book', { bookId: 'cabin' }); },
 
-      featured: ['ai-paper-guide', 'service-not-disappear', 'college-writing', 'claude-boss', 'ai-literacy', 'claude-first-book'].map(id => books.find(b => b.id === id)).filter(Boolean),
+      featured: ['service-communication-2', 'ai-paper-guide', 'service-not-disappear', 'college-writing', 'claude-boss', 'ai-literacy'].map(id => books.find(b => b.id === id)).filter(Boolean),
       fields: [
         { no: 1, name: '대학교재', desc: '15주 강의 운영을 전제로 설계하고, \n강의용 부록까지 함께 제작합니다.' },
         { no: 2, name: '전문학술서', desc: '전공 독자를 위한 정확한 편집과 도표·색인 작업을 책임집니다.' },
