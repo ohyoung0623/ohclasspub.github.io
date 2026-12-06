@@ -622,6 +622,35 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;layout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;A&quot;,&quot;B&quot;],&quot;default&quot;:&quot;A&quot;,&quot;tsType&quot;:&quot;'A' | 'B'&quot;,&quot;section&quot;:&quot;레이아웃&quot;}}">
 const BOOKS = [
+  { id: 'ai-paper-guide', title: '처음부터 끝까지 한 번에 끝내는\nAI 학술 논문 작성·투고 실전 가이드', subtitle: 'Write, Submit, Publish with AI', author: '오클래스 AI 콘텐츠 랩', credit: '오클래스 AI 콘텐츠 랩 편저', category: '단행본', sub: '',
+    toc: [], cover: 'assets/covers/ai-paper-guide.jpg', pubdate: '2027.01.05', format: '188 × 257mm', pages: 202,
+    price: '23,000원', isbn: '979-11-223663-3-4', binding: '무선제본', edition: 'AI SERIES 05',
+    tagline: '주제 선정부터 심사 답변서까지, 논문 한 편의 전 과정을 AI와 함께.',
+    summary: '석·박사 대학원생과 신진 연구자를 위한 실전 가이드입니다. 연구 주제를 좁히는 일부터 선행연구 정리, 분석, 초록 작성, 학술지 투고와 심사 대응까지 논문 한 편이 완성되는 과정을 6부 26개 레시피로 나눴습니다. 레시피마다 도입 → Before → Prompt → After → Editor\'s Pro-Tip의 다섯 단계로, 그대로 복사해 쓰는 프롬프트와 고치기 전후의 결과를 나란히 보여 줍니다. 하나의 예시 연구가 주제 선정부터 심사 대응까지 이어지고, 교육학·공학·간호보건 등 다른 전공의 응용법도 함께 실었습니다.',
+    bio: ['출판사 오클래스(Ohclass)의 콘텐츠 연구 조직',
+      '대학 교재와 단행본을 만들어 온 현장 경험을 바탕으로',
+      '생성형 AI를 교육과 출판 현장에서 책임 있게 활용하는 방법을 연구'],
+    features: [
+      { no: '01', name: '26개 실전 레시피', desc: '도입 · Before · Prompt · After · Editor\'s Pro-Tip, 같은 다섯 단계로 따라 합니다.' },
+      { no: '02', name: '논문 한 편의 전 과정', desc: '주제 선정, 선행연구, 분석, 초록, 투고, 심사 대응까지 하나의 예시 연구로 이어집니다.' },
+      { no: '03', name: '연구 윤리를 지키는 프롬프트', desc: 'AI가 빈칸을 지어내지 못하게 막는 지시와 레시피마다 연구 윤리 Pro-Tip을 넣었습니다.' },
+      { no: '04', name: '바로 쓰는 부록', desc: '프롬프트 카드 26장, 점검표와 양식, 학술 표현 사전, 용어 해설 수록.' },
+    ] },
+  { id: 'service-not-disappear', title: '서비스는 사라지지 않는다', subtitle: 'AI 시대, 서비스와 고객경험은 어떻게 이동하는가', author: '최화열', category: '전문학술서', sub: '',
+    toc: [], cover: 'assets/covers/service-not-disappear.jpg', pubdate: '2027.01.11', format: '152 × 225mm', pages: 256,
+    price: '20,000원', isbn: '979-11-223663-4-1', binding: '무선제본',
+    tagline: 'AI가 서비스를 대신하는 시대, 서비스는 사라지는 것이 아니라 자리를 옮깁니다.',
+    summary: '생성형 AI와 AI 에이전트가 고객 접점에 들어온 지금, 서비스와 고객경험이 어디로 어떻게 이동하는지를 다룬 학술 단행본입니다. 서비스 트라이앵글, GAP 모델, 서비스스케이프, 서비스 블루프린트 같은 서비스 마케팅의 고전적 틀을 AI 시대의 조건에서 다시 읽고, 4부 14장에 걸쳐 이론적 명제와 사례, 연구 의제를 제시합니다. 서비스 마케팅을 연구하는 연구자와 대학원생, 현장의 실무자를 위한 책입니다.',
+    bio: ['연세대학교 경영학 박사', '연세대학교 경제학 석사', '한양대학교 경영학 학사',
+      '전) 제주국제대학교 교수 · 항공서비스경영학과 · 국제교류원장',
+      '현) 평택대학교 교수 · 외국인학생 주임교수',
+      '전) (사)서비스마케팅학회 회장'],
+    features: [
+      { no: '01', name: '고전 이론의 재해석', desc: '서비스 마케팅의 핵심 프레임워크를 AI 매개 서비스의 조건에서 다시 읽습니다.' },
+      { no: '02', name: '4부 14장의 체계', desc: '패러다임 전환부터 고객 접점, 품질과 거버넌스, 미래 전략까지 한 흐름으로 정리했습니다.' },
+      { no: '03', name: '이론적 명제와 연구 의제', desc: '장마다 검증 가능한 명제를 제시해 후속 연구의 출발점으로 삼을 수 있습니다.' },
+      { no: '04', name: '도식과 참고문헌', desc: '개념 도식 14개를 새로 그리고, 참고문헌과 찾아보기를 갖췄습니다.' },
+    ] },
   { id: 'college-writing', title: '쓰면서 배우는\n대학 글쓰기', author: '오클래스 AI 콘텐츠 랩', credit: '오클래스 AI 콘텐츠 랩 엮음', category: '대학교재', sub: '교양',
     cover: 'assets/covers/college-writing.jpg', pubdate: '2027.01.05', format: '190 × 260mm', pages: 248,
     price: '16,000원', isbn: '979-11-223663-2-7', binding: '무선제본', edition: 'AI SERIES 04',
@@ -1542,7 +1571,7 @@ class Component extends DCLogic {
       navHome: nav('home'), navBooks: nav('books'), navBoard: nav('board'), navSubmit: nav('submit'),
       openFeature: (e) => { e.preventDefault(); this.go('book', { bookId: 'cabin' }); },
 
-      featured: ['college-writing', 'claude-boss', 'ai-literacy', 'claude-first-book', 'peter-rabbit'].map(id => books.find(b => b.id === id)).filter(Boolean),
+      featured: ['ai-paper-guide', 'service-not-disappear', 'college-writing', 'claude-boss', 'ai-literacy', 'claude-first-book'].map(id => books.find(b => b.id === id)).filter(Boolean),
       fields: [
         { no: 1, name: '대학교재', desc: '15주 강의 운영을 전제로 설계하고, \n강의용 부록까지 함께 제작합니다.' },
         { no: 2, name: '전문학술서', desc: '전공 독자를 위한 정확한 편집과 도표·색인 작업을 책임집니다.' },
