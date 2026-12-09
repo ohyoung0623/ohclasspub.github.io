@@ -622,6 +622,18 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;layout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;A&quot;,&quot;B&quot;],&quot;default&quot;:&quot;A&quot;,&quot;tsType&quot;:&quot;'A' | 'B'&quot;,&quot;section&quot;:&quot;레이아웃&quot;}}">
 const BOOKS = [
+  { id: 'nine-people', title: '아홉 사람', subtitle: '실물투자분석학과 1기, 아홉 개의 삶이 말하는 아홉 개의 투자 관점', author: '오클래스 편집부', credit: '오클래스 편집부 편저', category: '단행본', sub: '',
+    toc: [], cover: 'assets/covers/nine-people.jpg', pubdate: '2026.12.25', format: '152 × 225mm', pages: 298,
+    price: '20,000원', isbn: '979-11-221430-6-5', binding: '무선제본',
+    tagline: '같은 강의실에서 같은 수업을 들었다. 결론은 아홉 개였다.',
+    summary: '명지대학교 대학원 실물투자분석학과 1기 원우 아홉 명의 이야기를 엮은 책입니다. 부동산 경매, 개발, 유통, IT, 식품, 대기업, 교육·출판까지 서로 다른 일을 해 온 아홉 사람이 2년 동안 같은 강의실에서 공부하며 각자 어떤 투자 관점을 세웠는지를 한 사람씩 담았습니다. 정답 하나를 내놓기보다, 삶의 이력에 따라 달라지는 판단의 이유를 보여 주는 투자 이야기입니다.',
+    bio: ['명지대학교 대학원 실물투자분석학과 1기 원우 9인', '참여 교수 2인'],
+    features: [
+      { no: '01', name: '아홉 개의 관점', desc: '직업과 삶의 경로가 다른 아홉 사람이 각자의 투자 관점을 한 장씩 풀어냅니다.' },
+      { no: '02', name: '강의실에서 가져온 것', desc: '대학원 2년 동안 배우고 바뀐 생각, 다시 시작한다면 무엇을 할지를 담았습니다.' },
+      { no: '03', name: '원우 좌담', desc: 'AI와 투자를 포함한 여섯 가지 주제에 아홉 사람이 각자 답합니다.' },
+      { no: '04', name: '교수의 시선과 부록', desc: '교수진의 글, 체크리스트, 용어 해설과 공부 지도를 함께 실었습니다.' },
+    ] },
   { id: 'service-communication-2', title: '서비스 커뮤니케이션 2판', subtitle: 'Service Communication', author: '심선아', category: '대학교재', sub: '항공서비스',
     cover: 'assets/covers/service-communication-2.jpg', pubdate: '2026.12.02', format: '190 × 260mm', pages: 214,
     price: '23,000원', isbn: '979-11-223663-5-8', binding: '무선제본', edition: '2판',
@@ -751,7 +763,7 @@ const BOOKS = [
       { no: '03', name: '넉넉한 작성 공간', desc: 'A4 판형에 쓰기 칸을 충분히 두어 직접 생각을 정리할 수 있습니다.' },
       { no: '04', name: '과제 · 평가에 바로 활용', desc: '작성한 페이지를 그대로 제출해 과제와 수업 참여 평가에 쓸 수 있습니다.' },
     ] },
-  { id: 'aviation-japanese', title: '항공서비스 일본어', subtitle: 'Japanese for Cabin Service', author: '이진영', category: '대학교재', sub: '항공서비스',
+  { id: 'aviation-japanese', title: '항공서비스 일본어', subtitle: '기초부터 배우는 객실서비스 실무회화', author: '이진영', category: '대학교재', sub: '항공서비스',
     toc: [], cover: 'assets/covers/aviation-japanese.jpg', pubdate: '2026.11.30', format: '190 × 260mm', pages: 238,
     price: '25,000원', isbn: '979-11-221430-4-1', binding: '무선제본',
     tagline: '탑승 인사부터 환송까지, 객실에서 쓰는 일본어를 순서대로.',
@@ -1600,7 +1612,7 @@ class Component extends DCLogic {
       navHome: nav('home'), navBooks: nav('books'), navBoard: nav('board'), navSubmit: nav('submit'),
       openFeature: (e) => { e.preventDefault(); this.go('book', { bookId: 'cabin' }); },
 
-      featured: ['service-communication-2', 'ai-paper-guide', 'service-not-disappear', 'college-writing', 'claude-boss', 'ai-literacy'].map(id => books.find(b => b.id === id)).filter(Boolean),
+      featured: ['nine-people', 'service-human-relations', 'aviation-english', 'aviation-japanese', 'service-communication-2', 'ai-paper-guide'].map(id => books.find(b => b.id === id)).filter(Boolean),
       fields: [
         { no: 1, name: '대학교재', desc: '15주 강의 운영을 전제로 설계하고, \n강의용 부록까지 함께 제작합니다.' },
         { no: 2, name: '전문학술서', desc: '전공 독자를 위한 정확한 편집과 도표·색인 작업을 책임집니다.' },
