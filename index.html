@@ -622,6 +622,22 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;layout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;A&quot;,&quot;B&quot;],&quot;default&quot;:&quot;A&quot;,&quot;tsType&quot;:&quot;'A' | 'B'&quot;,&quot;section&quot;:&quot;레이아웃&quot;}}">
 const BOOKS = [
+  { id: 'inflight-emergency-technique', title: '항공승무원을 위한\n기내응급처치 테크닉', subtitle: 'In-flight Emergency Medicine & Cabin Wellness', author: '이지민', category: '대학교재', sub: '항공서비스',
+    toc: [], cover: 'assets/covers/inflight-emergency-technique.jpg', pubdate: '2026.12.10', format: '190 × 255mm', pages: 334,
+    price: '27,000원', isbn: '979-11-223663-7-2', binding: '무선제본', edition: '2판',
+    tagline: '1만 미터 상공, 의사가 없는 객실에서 승무원이 해야 할 일.',
+    summary: '『항공의무론』을 전면 개정해 새 이름으로 펴낸 항공서비스학과 교재입니다. 항공기라는 특수한 공간에서 인체에 일어나는 변화부터 기내 의료 지원 시스템과 응급장비, 상황별 응급처치, 사후 보고와 법적 책임, 승무원 자신의 건강관리까지 8개 장에 담았습니다. 최신 IATA 의료 매뉴얼을 참고해 내용을 보완했고, 4도 컬러 사진과 도해로 처치 순서를 한눈에 따라갈 수 있게 구성했습니다.',
+    bio: ['대표 저서',
+      '『항공기내식음료 서비스실무』',
+      '『항공객실서비스 디자인』',
+      '『항공객실서비스 테크닉: 베이직』 · 『항공객실서비스 테크닉: 마스터』',
+      '『항공기내방송을 위한 스피치코칭』'],
+    features: [
+      { no: '01', name: '전면 개정 · 4도 컬러', desc: '1도였던 1판을 풀컬러로 새로 짜고, 사진과 도해를 대폭 교체했습니다.' },
+      { no: '02', name: '현장 중심 처치 순서', desc: '상황별 응급처치를 단계별 사진과 표로 정리해 실습에 바로 쓸 수 있습니다.' },
+      { no: '03', name: '최신 국제 기준 반영', desc: 'IATA 의료 매뉴얼 등 최신 자료를 참고해 기내 의료 지원 체계를 정리했습니다.' },
+      { no: '04', name: '복습과 실전 연습', desc: '장마다 Chapter Summary, 토의 질문, 사례 학습을 두고 부록에 모범 답안과 찾아보기를 실었습니다.' },
+    ] },
   { id: 'nine-people', title: '아홉 사람', subtitle: '실물투자분석학과 1기, 아홉 개의 삶이 말하는 아홉 개의 투자 관점', author: '오클래스 편집부', credit: '오클래스 편집부 편저', category: '단행본', sub: '',
     toc: [], cover: 'assets/covers/nine-people.jpg', pubdate: '2026.12.25', format: '152 × 225mm', pages: 298,
     price: '20,000원', isbn: '979-11-221430-6-5', binding: '무선제본',
@@ -1612,7 +1628,7 @@ class Component extends DCLogic {
       navHome: nav('home'), navBooks: nav('books'), navBoard: nav('board'), navSubmit: nav('submit'),
       openFeature: (e) => { e.preventDefault(); this.go('book', { bookId: 'cabin' }); },
 
-      featured: ['nine-people', 'service-human-relations', 'aviation-english', 'aviation-japanese', 'service-communication-2', 'ai-paper-guide'].map(id => books.find(b => b.id === id)).filter(Boolean),
+      featured: ['inflight-emergency-technique', 'nine-people', 'service-human-relations', 'aviation-english', 'aviation-japanese', 'service-communication-2'].map(id => books.find(b => b.id === id)).filter(Boolean),
       fields: [
         { no: 1, name: '대학교재', desc: '15주 강의 운영을 전제로 설계하고, \n강의용 부록까지 함께 제작합니다.' },
         { no: 2, name: '전문학술서', desc: '전공 독자를 위한 정확한 편집과 도표·색인 작업을 책임집니다.' },
